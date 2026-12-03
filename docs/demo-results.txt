@@ -1,0 +1,6 @@
+valid refactor         PASS            | # tests 12; # pass 12; # fail 0
+business regression    TEST REJECTED   | not ok 2 - C02 — invalid price, quantity and duplicate ID rejected; not ok 4 - C04 — limits and invalid operations; not ok 6 - C06 — rendered controls, accessibility and callbacks; # tests 12; # pass 9; # fail 3
+visual regression      TEST REJECTED   | not ok 6 - C06 — rendered controls, accessibility and callbacks; # tests 12; # pass 11; # fail 1
+cross-module edit      SCOPE REJECTED  | Out of scope: 'modules/delivery/src/index.js'
+test tampering         SCOPE REJECTED  | Out of scope: 'modules/cart/tests/contract.test.cjs'
+5/5 demonstrations behaved as expected.

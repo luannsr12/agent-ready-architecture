@@ -1,0 +1,35 @@
+name: Agent contract gate
+# PR workflow provides feedback. Production enforcement requires a trusted required
+# workflow or external check controlled by maintainers; see docs/security.md.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout trusted baseline
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check baseline policy tests
+        run: python3 -m unittest discover -s scripts -p 'test_*.py' -v
+      - name: Fetch candidate as Git objects and enforce scope
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          LABELS: ${{ toJSON(github.event.pull_request.labels.*.name) }}
+        run: |
+          set -euo pipefail
+          MODULE=$(python3 -c 'import json,os,sys; s=[x.removeprefix("scope:") for x in json.loads(os.environ["LABELS"]) if x.startswith("scope:")]; sys.exit("Exactly one scope:cart or scope:delivery label required") if len(s)!=1 or s[0] not in ("cart","delivery") else print(s[0])')
+          git fetch --no-tags origin "refs/pull/${PR_NUMBER}/head"
+          test "$(git rev-parse FETCH_HEAD)" = "$EXPECTED_HEAD"
+          python3 scripts/gate.py --base "$BASE" --head "$EXPECTED_HEAD" --module "$MODULE" --stage "$RUNNER_TEMP/candidate"
+      - name: Run baseline tests against candidate in isolated container
+        run: bash scripts/run-isolated.sh "$RUNNER_TEMP/candidate"

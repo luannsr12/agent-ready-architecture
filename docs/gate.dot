@@ -1,0 +1,13 @@
+digraph G {
+ graph [bgcolor="#F5F8FA", pad="0.40", rankdir=TB, nodesep="0.40", ranksep="0.48", fontname="Arial", labelloc=t,labeljust=l,label=<<FONT POINT-SIZE="25" COLOR="#142638"><B>02  |  Independent contract gate</B></FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="13" COLOR="#526578">The implementation cannot redefine its own acceptance criteria.</FONT>>];
+ node [shape=box,style="rounded,filled",color="#CBD5E1",fillcolor="white",fontname="Arial",fontsize=12,fontcolor="#142638",margin="0.22,0.15"];
+ edge [color="#64748B",penwidth=1.6,arrowsize=.75,fontname="Arial",fontsize=10,fontcolor="#526578"];
+ grant [label="TRUSTED BASELINE\nMaintainer-approved contract + scope + tests",fillcolor="#142638",fontcolor="white",color="#142638"];
+ patch [label="CANDIDATE COMMIT\nAgent proposes changes"];
+ gate [label="SCOPE GATE  /  Python\nCompare exact paths and file modes\nRead allowlist from baseline",fillcolor="#DDF1EF",color="#0D6865"];
+ stage [label="CLEAN STAGING TREE\nBaseline + authorized source only"];
+ tests [label="INDEPENDENT TEST EXECUTION\nBusiness rules · UI props · integration\nRestricted runtime",fillcolor="#DDF1EF",color="#0D6865"];
+ fail [label="REJECT\nNo merge",fillcolor="#FBE8E7",color="#C65C54",fontcolor="#8D302A"];
+ review [label="MAINTAINER REVIEW\nEligible for merge, not automatic approval",fillcolor="#142638",fontcolor="white",color="#142638"];
+ {rank=same;grant;patch} grant -> gate; patch -> gate; gate -> stage [label="authorized"]; gate -> fail [label="out of scope",color="#C65C54"]; stage -> tests; grant -> tests [style=dashed,label="trusted tests",constraint=false]; tests -> fail [label="failure",color="#C65C54"]; tests -> review [label="pass",color="#0D6865"];
+}

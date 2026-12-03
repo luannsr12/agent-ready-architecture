@@ -1,0 +1,14 @@
+digraph G {
+ graph [bgcolor="#F5F8FA", pad="0.40", nodesep="0.35", ranksep="0.48", newrank=true, compound=true, fontname="Arial", labelloc=t, labeljust=l, label=<<FONT POINT-SIZE="25" COLOR="#142638"><B>01  |  Agent-ready module architecture</B></FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="13" COLOR="#526578">Shared context. Narrow write access. Independent acceptance.</FONT>>, dpi=144];
+ node [shape=box, style="rounded,filled", color="#CBD5E1", fillcolor="white", fontname="Arial", fontsize=12, fontcolor="#142638", margin="0.22,0.15"];
+ edge [color="#64748B", penwidth=1.6, arrowsize=.75, fontname="Arial", fontsize=10, fontcolor="#526578"];
+ maint [label="MAINTAINER\nApproves contracts and task grants", fillcolor="#142638", fontcolor="white", color="#142638"];
+ agent [label="IMPLEMENTATION AGENT\nAny model or provider", fillcolor="#DDF1EF", color="#0D6865"];
+ context [label="ROOT AGENTS.md\nShared architectural context"];
+ shell [label="REACT NATIVE APP SHELL\nState and composition", fillcolor="#E2E8F0"];
+ subgraph cluster_cart { label="MODULE 01  /  CART"; fontname="Arial Bold"; fontsize=13; fontcolor="#0D6865"; color="#A7C8C5"; style="rounded,filled"; fillcolor="#EAF4F3"; cartdocs [label="agent/\nContract · instructions · scope"]; cartsrc [label="src/index.js\nSubtotal · quantity · view", color="#0D6865", penwidth=2]; carttest [label="tests/\nProtected business + UI checks", fillcolor="#F1F5F9"]; cartdocs -> cartsrc [label="defines"]; carttest -> cartsrc [label="verifies", style=dashed]; }
+ subgraph cluster_delivery { label="MODULE 02  /  DELIVERY"; fontname="Arial Bold"; fontsize=13; fontcolor="#0D6865"; color="#A7C8C5"; style="rounded,filled"; fillcolor="#EAF4F3"; deldocs [label="agent/\nContract · instructions · scope"]; delsrc [label="src/index.js\nQuote · selection · view", color="#0D6865", penwidth=2]; deltest [label="tests/\nProtected business + UI checks", fillcolor="#F1F5F9"]; deldocs -> delsrc [label="defines"]; deltest -> delsrc [label="verifies", style=dashed]; }
+ maint -> context [label="approves"]; maint -> agent [label="grants cart only"]; context -> agent [label="read"]; agent -> cartdocs [style=dashed,label="read"]; agent -> deldocs [style=dashed,label="read"]; agent -> cartsrc [color="#0D6865",fontcolor="#0D6865",penwidth=2.5,label="WRITE GRANT"];
+
+ cartsrc -> shell [label="subtotal in cents"]; shell -> delsrc [label="subtotal + mode",constraint=false];
+ }
