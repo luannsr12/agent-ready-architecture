@@ -18,7 +18,7 @@ O investimento inicial em contratos e testes é reutilizado nas próximas tarefa
 
 ## 2. Arquitetura demonstrada
 
-![Arquitetura modular e fronteiras de intervenção](docs/architecture.svg)
+![Arquitetura modular e fronteiras de intervenção](docs/architecture-readme.svg)
 
 O exemplo é um checkout fictício com dois módulos independentes: **Cart** (carrinho) e **Delivery** (entrega). O aplicativo React Native compõe os módulos e controla o estado. Carrinho fornece o subtotal em centavos; Entrega recebe esse valor, sem depender da implementação do Carrinho.
 
